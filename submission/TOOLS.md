@@ -1,6 +1,6 @@
 # Tool documentation: Adspirer Retail Media Ads
 
-Endpoint: `https://mcp.adspirer.com/retail-ads`. Tool list as served on 2026-11-02: 8 top-level tools (5 read, 1 write, 2 sensitive write). The live `tools/list` response is authoritative; re-check it before submitting and update this file if it differs.
+Endpoint: `https://mcp.adspirer.com/retail-ads`. Tool list as served on 2026-12-19: 10 top-level tools (6 read, 2 write, 2 sensitive write). The live `tools/list` response is authoritative; re-check it before submitting and update this file if it differs.
 
 Classes follow the Muse connector guidelines (§3): **Read** changes nothing; **Write** creates, changes or deletes something; **Sensitive write** is consequential or irreversible, such as spending money or deleting data. A tool that can both read and write is classified as a write.
 
@@ -8,6 +8,8 @@ Classes follow the Muse connector guidelines (§3): **Read** changes nothing; **
 | --- | --- | --- |
 | `get_connections_status` | Read | Lists the user's connected ad accounts and their health. |
 | `get_usage_status` | Read | Shows the user's Adspirer plan, quota and usage this period. |
+| `report_issue_to_adspirer` | Write | Files a problem, feedback or a proposal from the user to the Adspirer team and returns a reference (`ADS-...`). Text only. It never changes anything in an ad platform; it is free, limited per day, and used only after the user agrees. |
+| `my_adspirer_issues` | Read | Lists the user's own reports to Adspirer with their status, or, given one `ADS-...` reference, that report's detail, status history and notes from the Adspirer team. |
 | `get_tool_schema` | Read | Returns the exact input schema for a tool before it is called. |
 | `amazon_ads_read` | Read | Router for read-only Amazon Ads tools: profiles, campaigns, ad groups, keywords, product ads, search terms, performance and wasted-spend analysis. The server refuses any mutating tool through this router. |
 | `walmart_ads_read` | Read | Router for read-only Walmart Connect tools: advertisers, campaigns, ad groups, items, keywords, search-term and keyword performance, recommendations. The server refuses any mutating tool through this router. |
